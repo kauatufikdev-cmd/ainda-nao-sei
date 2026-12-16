@@ -1,0 +1,220 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0b132b;
+  color: #fff;
+  min-height: 100vh;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 10px 0;
+}
+
+header h1 {
+  color: #4ade80;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+header p {
+  color: #94a3b8;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  margin-top: 5px;
+}
+
+.card {
+  background: #1c2541;
+  border-radius: 16px;
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid #3a506b;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Formulário de Adicionar Jogador Flexível */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    flex-direction: row;
+  }
+}
+
+input, select {
+  background: #0b132b;
+  border: 1px solid #3a506b;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #38bdf8;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-green {
+  background: #4ade80;
+  color: #0b132b;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 15px;
+  background: #38bdf8;
+  color: #0b132b;
+  font-size: 16px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-header h2 {
+  font-size: 1.1rem;
+}
+
+.player-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.player-item {
+  background: #0b132b;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid #4ade80;
+  font-size: 14px;
+}
+
+.sorteio-controles {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #3a506b;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sorteio-controles label {
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Grade de Times com auto-ajuste inteligente */
+.times-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+@media (min-width: 600px) {
+  .times-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+.time-card h3 {
+  color: #f8fafc;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* TOAST NOTIFICATION 100% RESPONSIVA */
+.toast-aviso {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translate(-50%, -100px);
+  width: 90%;
+  max-width: 420px;
+  background: #ef4444;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 9999;
+  text-align: center;
+}
+
+.toast-aviso.ativo {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}

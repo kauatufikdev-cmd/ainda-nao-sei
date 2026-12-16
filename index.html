@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelada Matchmaker Pro ⚽</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Mensagem de aviso moderna (substitui o alert) -->
+<div id="mensagemAviso" class="toast-aviso"></div>
+
+  <main class="container">
+    <header>
+      <h1>Pelada Matchmaker Pro ⚽</h1>
+      <p>Organize 2, 3, 4 ou mais times equilibrados por estrelas</p>
+    </header>
+
+    <!-- Formulário de Adicionar Jogador -->
+    <section class="card input-card">
+      <div class="form-row">
+        <input type="text" id="nomeJogador" placeholder="Nome do Jogador" />
+        <select id="estrelasJogador">
+          <option value="5">⭐⭐⭐⭐⭐ (Craque)</option>
+          <option value="4">⭐⭐⭐⭐ (Joga Muito)</option>
+          <option value="3" selected>⭐⭐⭐ (Razoável)</option>
+          <option value="2">⭐⭐ (Esforçado)</option>
+          <option value="1">⭐ (Perna de Pau)</option>
+        </select>
+        <button id="btnAdicionar" class="btn btn-green">+ Adicionar</button>
+      </div>
+    </section>
+
+    <!-- Lista de Confirmados Salva no Banco -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Confirmados (<span id="totalJogadores">0</span>)</h2>
+        <button id="btnLimpar" class="btn-link">Limpar Lista</button>
+      </div>
+      <ul id="listaJogadores" class="player-list">
+        <!-- Jogadores entram aqui dinamicamente -->
+      </ul>
+
+      <!-- CONTROLE DE QUANTIDADE DE TIMES -->
+      <div class="sorteio-controles">
+        <label for="qtdTimes">Dividir em quantos times?</label>
+        <select id="qtdTimes">
+          <option value="2">2 Times</option>
+          <option value="3">3 Times</option>
+          <option value="4" selected>4 Times</option>
+          <option value="5">5 Times</option>
+          <option value="6">6 Times</option>
+        </select>
+        <button id="btnSortear" class="btn btn-primary">⚖️ Sortear Times Equilibrados</button>
+      </div>
+    </section>
+
+    <!-- Grade Dinâmica onde os times vão aparecer -->
+    <section id="gradeTimes" class="times-grid">
+      <!-- O JS vai criar quantos cards de time forem necessários aqui! -->
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
